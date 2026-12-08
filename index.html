@@ -1,110 +1,113 @@
-<title>401comp — Independent Computer Help & Useful Software</title>
-<meta name="description" content="Personal, independent Mac and PC help from the person behind 401comp. Diagnosis, repair, cleanup, everyday support, and useful software built from the bench.">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="favicon.png" type="image/png" sizes="512x512">
-<link rel="alternate icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{--bg:#05070a;--panel:#0b1016;--panel2:#0e151d;--line:#1d2a36;--text:#edf3f7;--muted:#8999a7;--blue:#09a8ff;--blue2:#005dff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 78% 12%,rgba(0,130,255,.15),transparent 27%),radial-gradient(circle at 20% 55%,rgba(0,80,180,.08),transparent 32%)}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
-.scanlines{position:fixed;inset:0;pointer-events:none;z-index:10;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(255,255,255,.008) 4px)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.header{height:84px;max-width:1240px;margin:auto;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);position:sticky;top:0;z-index:20;background:rgba(5,7,10,.92);backdrop-filter:blur(14px)}
-.logo{height:64px;width:115px;overflow:hidden;display:block}.logo img{width:115px;height:64px;object-fit:cover;mix-blend-mode:screen}
-nav{display:flex;gap:7px;padding:5px;border:1px solid #1c2d39;background:#080d12;border-radius:4px}nav a,.nav-contact{color:#aab8c3;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}nav a{padding:9px 11px;border-radius:2px}nav a:hover,nav a.active{color:#fff;background:linear-gradient(135deg,#0a94ed,#0055dd);box-shadow:0 0 18px rgba(0,110,255,.2)}.nav-contact{color:white;border:1px solid #2a3b49;padding:10px 15px;border-radius:3px}
-.hero{max-width:1240px;margin:auto;min-height:730px;padding:90px 28px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;position:relative}
-.kicker{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#9eb0be}.kicker span{display:inline-block;width:28px;height:1px;background:var(--blue);vertical-align:middle;margin-right:10px}
-h1{font-size:clamp(54px,7vw,102px);line-height:1.05;letter-spacing:-.025em;margin:22px 0 28px;max-width:760px}h1 em{font-style:normal;color:#7f919f}
-.hero-copy{font-size:18px;line-height:1.65;color:var(--muted);max-width:620px}.hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:28px;color:white;text-decoration:none;border:1px solid #2a3b49;padding:14px 17px;font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;border-radius:3px;background:#080c11}.btn.primary{border-color:#087bd0;background:linear-gradient(135deg,#0a94ed,#0055dd);box-shadow:0 0 35px rgba(0,110,255,.2)}.btn b{color:#8bd9ff}.trust-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:#8fa3b2;font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase}.trust-row span{display:inline-flex;align-items:center;gap:8px}.trust-row span:before{content:"";width:6px;height:6px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
-.hero-visual{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center}.halo{position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(0,160,255,.24);box-shadow:0 0 70px rgba(0,100,255,.15),inset 0 0 70px rgba(0,100,255,.08)}.hero-logo{position:relative;width:350px;height:350px;object-fit:contain;filter:drop-shadow(0 0 28px rgba(0,135,255,.22))}
-.terminal{position:absolute;right:0;bottom:5px;width:250px;background:rgba(5,8,12,.92);border:1px solid #243441;padding:14px 16px;box-shadow:0 20px 60px #0008}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#39505e;margin-right:5px}.terminal code{display:block;margin-top:13px;color:#708593;font:10px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace}.terminal i{color:#fff;font-style:normal}.terminal strong{color:var(--blue)}
-.ticker{max-width:1240px;margin:auto;padding:16px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:clamp(58px,8vw,120px);color:#60717f;font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em}
-.section{max-width:1240px;margin:auto;padding:105px 28px}.section-title{display:flex;gap:18px;align-items:baseline;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:16px}.section-title small,.catalog-head small,.about small,.cta small,.process-head small{color:var(--blue);font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.15em}.section-title h2,.catalog-head h2,.process-head h2{font-size:38px;letter-spacing:-.04em;margin:0}
-.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.service{min-height:360px;padding:28px;background:linear-gradient(145deg,#0c1218,#080c11);border:1px solid var(--line);position:relative;display:flex;flex-direction:column;justify-content:space-between}.service.featured{border-color:#19425f;box-shadow:inset 0 1px rgba(255,255,255,.04)}.num{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}.tag{font:700 9px ui-monospace,SFMono-Regular,Menlo,monospace;color:#617786;letter-spacing:.15em;margin-top:30px}.service h3{font-size:30px;margin:8px 0}.service p{color:var(--muted);line-height:1.6;max-width:480px}.service ul{padding:0;list-style:none;color:#a8b5be;font-size:13px;line-height:2}.service li:before{content:"+";color:var(--blue);margin-right:9px}.service>a,.app>a{color:#8dd9ff;text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.code-chip{display:inline-block;border:1px solid #233442;padding:11px 13px;margin-top:18px;color:#6f8594;font:11px ui-monospace,SFMono-Regular,Menlo,monospace}
-.process{max-width:1240px;margin:auto;padding:0 28px 105px}.process-wrap{padding:42px;background:linear-gradient(135deg,#09131b,#080c11);border:1px solid #1a3a50}.process-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.process-head p{max-width:430px;margin:0;color:var(--muted);font-size:14px;line-height:1.6}.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.process-step{padding:22px 18px;border:1px solid #1d2d38;background:#080d12}.process-step b{display:block;color:var(--blue);font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}.process-step h3{margin:24px 0 9px;font-size:19px}.process-step p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.software-section{padding-top:35px}.catalog-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}.catalog-head p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.6}.software-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.app{min-height:245px;padding:22px;background:linear-gradient(145deg,#0a0f15,#080b0f);border:1px solid var(--line);position:relative;transition:.2s}.app:hover{transform:translateY(-3px);border-color:#2a5775;box-shadow:0 20px 60px rgba(0,0,0,.3)}.app.wide{grid-column:span 3}.app-top{display:flex;justify-content:space-between;color:#60717e;font:9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}.app h3{font-size:24px;margin:38px 0 9px}.app p{color:var(--muted);font-size:13px;line-height:1.55;max-width:340px;min-height:42px}.app small{display:block;color:#536876;font:9px ui-monospace,SFMono-Regular,Menlo,monospace;margin:20px 0}
-.app .app-shot{display:block;margin:18px 0 4px;padding:0;line-height:0;border:1px solid #253746;background:#080b10}.app .app-shot img{display:block;width:100%;height:190px;object-fit:contain}.app .shot-note{display:block;margin:7px 0 0;color:#a6b4bf;font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none}.app .shot-note a{color:#a6b4bf}
-
-.about{max-width:1240px;margin:0 auto;padding:110px 28px;display:grid;grid-template-columns:.75fr 1.25fr;gap:80px;border-top:1px solid var(--line)}.about-mark{font-size:clamp(100px,18vw,240px);font-weight:900;letter-spacing:-.1em;color:#101a22;line-height:.8}.about h2,.cta h2{font-size:clamp(42px,6vw,72px);letter-spacing:-.06em;line-height:.92;margin:12px 0 28px}.about p{max-width:690px;color:var(--muted);line-height:1.75;font-size:14px}
-.cta{max-width:1184px;margin:20px auto 100px;padding:55px 28px;border:1px solid #1c3a50;background:radial-gradient(circle at 80% 40%,rgba(0,105,255,.12),transparent 45%),#080d12;display:flex;justify-content:space-between;align-items:end;gap:30px}.cta h2{margin-bottom:0}
-footer{max-width:1240px;margin:auto;padding:26px 28px 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#5f707d;font:9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
-.workbench{padding-top:74px}.tab-intro{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.tab-intro p{max-width:480px;color:var(--muted);line-height:1.6;margin:0}.tab-list{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;overflow-x:auto}.tab{appearance:none;cursor:pointer;white-space:nowrap;background:#080d12;border:1px solid #1d2d38;border-radius:3px;color:#95a8b5;padding:12px 15px;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}.tab:hover{color:#fff;border-color:#315269}.tab[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,#0a94ed,#0055dd);border-color:#087bd0;box-shadow:0 0 25px rgba(0,110,255,.18)}.tab-panel{padding-top:28px}.tab-panel[hidden]{display:none}.tab-panel .service-grid{margin-bottom:16px}.tab-panel .process{padding:0}.tab-panel .cta{margin:16px 0 0;max-width:none}.software-panel{padding-bottom:20px}.software-panel .catalog-head{margin-bottom:30px}.about-panel{max-width:100%;padding:25px 0 10px}.about-panel .about{padding:0;border:0}.contact-panel{min-height:440px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(0,126,255,.15),transparent 38%),linear-gradient(135deg,#09131b,#080c11);border:1px solid #1a3a50;padding:50px}.contact-panel h2{font-size:clamp(42px,6vw,72px);letter-spacing:-.06em;line-height:.92;margin:14px 0 20px}.contact-panel p{max-width:570px;color:var(--muted);line-height:1.65;margin:0 auto 28px}.contact-panel .trust-row{justify-content:center}
-@media(max-width:850px){.tab-intro{display:block}.tab-intro p{margin-top:16px}.tab-list{margin-inline:-4px;padding-inline:4px}.workbench{padding-top:65px}.tab-panel .cta{padding:34px 22px}.contact-panel{min-height:380px;padding:38px 20px}}
-@media(max-width:850px){.header nav{display:none}.hero{grid-template-columns:1fr;padding-top:65px}.hero-visual{min-height:390px;order:-1}.halo{width:300px;height:300px}.hero-logo{width:280px;height:280px}.terminal{right:0}.ticker{flex-direction:column;align-items:center;gap:7px;padding:13px 14px;font-size:10px;letter-spacing:.11em;line-height:1.35;text-align:center}.service-grid,.software-grid,.about,.process-grid{grid-template-columns:1fr}.app.wide{grid-column:auto}.catalog-head,.process-head{display:block}.catalog-head p,.process-head p{margin-top:18px}.cta{display:block}.cta .btn{margin-top:28px}footer{display:block}footer span{display:block;margin:8px 0}}
-
-.tab-intro{margin-bottom:0}
-@media(max-width:850px){.header{height:auto;min-height:74px;padding:8px 14px;flex-wrap:wrap;gap:7px}.header nav{display:flex;order:3;width:100%;justify-content:flex-start;overflow-x:auto}.header nav a{padding:8px 9px;font-size:10px;white-space:nowrap}.logo,.logo img{width:92px;height:52px}.nav-contact{padding:9px 11px;font-size:10px}}
-</style>
-<div class="scanlines"></div>
-<header class="header">
-  <a class="logo" href="#top"><img src="401comp-mark.jpg" alt="401 comp"></a>
-  <nav>
-    <a href="#workbench" data-tab-link="help" class="active" aria-current="page">What I Do</a>
-    <a href="#workbench" data-tab-link="software">Software</a>
-    <a href="#workbench" data-tab-link="coming">Coming Soon</a>
-    <a href="#workbench" data-tab-link="about">My Story</a>
-  </nav>
-  <a class="nav-contact" href="mailto:contact@401comp.com">Contact</a>
-</header>
-
-<main id="top">
-<section class="hero">
-  <div class="hero-content">
-    <div class="kicker"><span></span> INDEPENDENT COMPUTER HELP · MAC + PC</div>
-    <h1>I help people get their<br><em style="color: white">tech ·· <span style="color: #9ca3af">and their day</span> ·· back on track.</em></h1>
-    <p class="hero-copy">I’m the person behind 401comp, serving Rhode Island. If a computer is slow, unstable, infected, or just giving you grief, I find what’s actually wrong, explain it plainly, and help you get it sorted—with personal attention and typically about 30% below big-box service rates.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="mailto:contact@401comp.com?subject=I%20need%20computer%20help">Get computer help <b>↗</b></a>
-      <a class="btn" href="#workbench" data-tab-link="help">What I do <b>↘</b></a>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jay Oliver’s personal site from Rhode Island. Browse Mac software, guitar projects, and experiments from the workbench.">
+  <meta name="theme-color" content="#080b15">
+  <title>Jay Oliver · 401comp</title>
+  <link rel="canonical" href="https://401comp.com/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/land-dots.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="401comp home"><span class="mark" aria-hidden="true">&gt;_</span><span>401<span class="brand-tail">comp</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#software">Software</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-github" href="https://github.com/401comp">GitHub</a>
     </div>
-  </div>
-  <div class="hero-visual">
-    <div class="halo"></div>
-    <img src="401comp-hero-logo.png" alt="401comp" class="hero-logo">
-    <div class="terminal">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <code><i>401comp</i> // systems ready<br><strong>software</strong> .......... useful tools<br><strong>services</strong> .......... mac + pc<br><strong>status</strong> ............ online</code>
-    </div>
-  </div>
-</section>
-
-<section class="ticker"><span>ONE-ON-ONE TECH HELP</span><span>DIAGNOSIS FIRST</span><span>ONE PERSON SHOP</span></section>
-
-<section id="workbench" class="section workbench" aria-label="401comp workbench">
-  <section class="tab-panel" id="panel-help">
-    <div class="section-title"><h2>Hands-on help for the tech in your life.</h2></div>
-    <div class="service-grid"><article class="service featured"><div><div class="tag">MAC + PC</div><h3>Computer Help, Diagnosis & Repair</h3><p>I work on Macs and PCs at your home or business. I trace the cause, explain the options clearly, and fix what actually needs fixing—without the big-box runaround.</p><ul><li>Slow, unstable, or cluttered Macs and PCs</li><li>Startup, storage, and background-process problems</li><li>Malware and unwanted-software cleanup</li><li>Wi-Fi, printers, and everyday network trouble</li><li>Backups, file organization, and new-computer setup</li><li>Real help below big-box store prices</li></ul></div><a href="mailto:contact@401comp.com?subject=I%20need%20computer%20help">Tell me what’s going on <b>→</b></a></article><article class="service"><div><div class="tag">CUSTOM</div><h3>Useful Software, Built Around Real Work</h3><p>When a generic app gets in the way, I build around the people doing the work. I listen, map the real workflow, and make the pieces fit.</p><div class="code-chip">listen → map workflows → connect the pieces → build</div></div><a href="mailto:contact@401comp.com">Let’s talk <b>→</b></a></article></div>
-    <div class="process"><div class="process-wrap"><div class="process-head"><div><small>HOW I WORK</small><h2>No mystery work. No pressure.</h2></div><p>You get a diagnosis, a straight answer, and a practical path forward before I start changing things.</p></div><div class="process-grid"><article class="process-step"><b>01 / START HERE</b><h3>Tell me what’s happening.</h3><p>Send a note about the device, the problem, and when it started. “It’s just weird” is a perfectly valid opening statement.</p></article><article class="process-step"><b>02 / DIAGNOSE</b><h3>I trace the cause.</h3><p>I look past the symptom to find the actual fault instead of throwing random fixes at the wall.</p></article><article class="process-step"><b>03 / EXPLAIN</b><h3>You get clear options.</h3><p>I explain what I found in normal language, what matters, and what the fix involves before moving ahead.</p></article><article class="process-step"><b>04 / RESOLVE</b><h3>Get it sorted.</h3><p>The goal is a computer that works properly—and a clear answer you can trust when the job is done.</p></article></div></div></div>
-    <div class="cta"><div><small>READY WHEN YOU ARE</small><h2>Need a human being<br>who actually listens?</h2></div><a class="btn primary" href="mailto:contact@401comp.com?subject=I%20need%20computer%20help">Get computer help ↗</a></div>
-  </section>
-  <section class="tab-panel software-panel" id="panel-software" hidden>
-  <div class="catalog-head">
-    <div><small>TOOLS I’VE BUILT</small><h2>Useful software, designed with everyone in mind.</h2></div>
-    <p>Projects from the bench: useful tools for real annoyances, built by someone who understands the machinery under the hood.</p>
-  </div>
-  <p>Software downloads are temporarily unavailable while the apps are being tested and updated.</p>
-  </section>
-  <section class="tab-panel contact-panel" id="panel-coming" hidden><div><small class="kicker"><span></span> IN DEVELOPMENT</small><h2>Prophesy<br>Librarian.</h2><p>A forthcoming Mac companion for organizing and working with Rocktron Prophesy II preset libraries. Built by a player, for players who would rather spend their time dialing in sounds than wrestling with old-school data.</p><div class="code-chip">coming soon // details to follow</div><div class="trust-row"><span>Mac companion</span><span>Preset libraries</span><span>Built from the bench</span></div></div></section>
-  <section class="tab-panel about-panel" id="panel-about" hidden><div class="about"><div class="about-mark">401</div><div><small>MY STORY</small><h2>One person.<br>One bench.</h2><p>401comp is my independent computer-help shop. It started with a two-year Computer Information Systems degree from New England Institute of Technology, where peer-tutoring coursework turned into a teaching offer at graduation — a new job's timing meant taking a different path instead.</p><p>From there came programmer/analyst work on healthcare systems, including MUMPS, and later a small business fixing other people's Windows machines.</p><p>I also bring hands-on network-administration experience, so computer, Wi-Fi, printer, and network issues get diagnosed as one connected system—not as a pile of unrelated symptoms.</p><p>These days, I bring that same hands-on, diagnosis-first approach to every problem. I’m not here to guess, upsell, or throw software at something until it shuts up. I’m here to find what’s actually wrong, fix it properly, and leave you with a clear answer and a product you can trust.</p></div></div></section>
-  <section class="tab-panel contact-panel" id="panel-contact" hidden><div><small class="kicker"><span></span> READY WHEN YOU ARE</small><h2>Let’s talk about<br>what’s going on.</h2><p>Tell me what device is acting up, what it’s doing, and when it started. A plain-English version is perfect—no technical dance required.</p><a class="btn primary" href="mailto:contact@401comp.com?subject=I%20need%20computer%20help">Get computer help <b>↗</b></a><div class="trust-row"><span>Mac + PC</span><span>Home + small business</span><span>Diagnosis first</span></div></div></section>
-</section>
-</main>
-
-<footer><span>401 comp © 2026 401comp — independent computer help.</span><span>Mac + PC • Diagnosis • Repair</span></footer>
-<script>
-  const panels = [...document.querySelectorAll('.tab-panel')];
-  const navLinks = [...document.querySelectorAll('nav [data-tab-link]')];
-  function selectTab(name) {
-    panels.forEach(panel => panel.hidden = panel.id !== `panel-${name}`);
-    navLinks.forEach(link => {
-      const active = link.dataset.tabLink === name;
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  document.querySelectorAll('[data-tab-link]').forEach(link => link.addEventListener('click', () => selectTab(link.dataset.tabLink)));
-</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"acd8094d78ca46bea14ef9e0e51c124a"}'></script>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="location-dot" aria-hidden="true"></span> From Rhode Island</p>
+        <h1 id="intro">Hey, I’m Jay.<br><span>I build stuff.</span></h1>
+        <p class="intro">Mac apps, guitar gear, and whatever else ends up on my workbench. This is where I keep the things I make.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#software">Explore my software</a>
+          <a class="button secondary" href="#about">A little about me</a>
+        </div>
+      </div>
+      <figure class="network" aria-labelledby="network-title">
+        <div class="network-top">
+          <span id="network-title" class="network-title"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span> Network globe</span>
+          <span class="demo">Simulated routes</span>
+        </div>
+        <div class="globe-stage">
+          <div class="globe-backdrop" aria-hidden="true"></div>
+          <canvas id="globe" aria-label="Rotatable globe with example connections from Rhode Island. Use the arrow keys to rotate." tabindex="0">An illustration of example connections from Rhode Island.</canvas>
+          <span class="corner top-left" aria-hidden="true"></span><span class="corner top-right" aria-hidden="true"></span>
+          <span class="corner bottom-left" aria-hidden="true"></span><span class="corner bottom-right" aria-hidden="true"></span>
+        </div>
+        <figcaption class="network-bottom">
+          <span id="globe-hint">Drag to rotate <span aria-hidden="true">·</span> Rhode Island</span>
+          <button type="button" class="motion-button" id="motion" hidden>Pause</button>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="software" class="section wrap" aria-labelledby="software-heading">
+      <div class="section-head">
+        <div><p class="eyebrow">Software</p><h2 id="software-heading">Apps I’ve built</h2></div>
+        <div class="filters" role="group" aria-label="Filter software" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="files" aria-pressed="false">Files</button>
+          <button type="button" data-filter="media" aria-pressed="false">Media</button>
+        </div>
+      </div>
+      <div class="app-grid">
+        <article class="app-card cyan" data-category="media">
+          <div class="app-image"><img src="images/apps/dupe-demon.jpg" alt="Dupe Demon’s duplicate-photo review window" width="1230" height="877" loading="lazy"></div>
+          <div class="card-copy"><p class="app-kind">Photos · macOS</p><h3>Dupe Demon</h3><p>Find identical and visually similar photos, then review the matches before deciding what to keep.</p>
+            <details><summary>How it works</summary><p>Compare exact matches and photos that look alike. Review grouped results before moving anything to the Trash.</p></details>
+          </div>
+        </article>
+        <article class="app-card violet" data-category="files">
+          <div class="app-image"><img src="images/apps/aliasx.jpg" alt="Aliasx’s batch rename controls and filename preview" width="1033" height="773" loading="lazy"></div>
+          <div class="card-copy"><p class="app-kind">File organization · macOS</p><h3>Aliasx</h3><p>Rename a pile of files in one pass, preview the new names, and undo a batch if you change your mind.</p>
+            <details><summary>How it works</summary><p>Apply patterns for numbering, replacing text, or changing case. The preview shows the old and new names side by side.</p></details>
+          </div>
+        </article>
+        <article class="app-card blue" data-category="media">
+          <div class="app-image"><img src="images/apps/video-converter.jpg" alt="Video Converter’s format, quality, and destination controls" width="780" height="598" loading="lazy"></div>
+          <div class="card-copy"><p class="app-kind">Video · Intel Mac</p><h3>Video Converter</h3><p>Convert common video formats locally, including MP4, MOV, MKV, AVI, and WebM.</p>
+            <details><summary>How it works</summary><p>Queue files, pick an output format and quality, and choose where to save the results. FFmpeg handles the conversion on the Mac.</p></details>
+          </div>
+        </article>
+        <article class="app-card violet" data-category="files">
+          <div class="app-image"><img src="images/apps/archivex.jpg" alt="Archivex’s archive format and compression settings" width="760" height="688" loading="lazy"></div>
+          <div class="card-copy"><p class="app-kind">Archives · macOS</p><h3>Archivex</h3><p>Create and open ZIP, TAR, and 7z archives from a desktop window.</p>
+            <details><summary>How it works</summary><p>Pick a format and compression level. Supported formats also offer encryption, with optional encrypted filenames for 7z.</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="workbench" class="section wrap" aria-labelledby="workbench-heading">
+      <div class="section-head"><div><p class="eyebrow">Workbench</p><h2 id="workbench-heading">What I’m tinkering with</h2></div></div>
+      <div class="bench-grid">
+        <article class="bench-card">
+          <div class="rack" aria-hidden="true"><span class="rack-screen">PRESET<span> 01</span></span><span class="rack-knob"></span><span class="rack-knob"></span><span class="rack-knob"></span></div>
+          <p class="app-kind">Guitar software</p><h3>Prophesy Librarian</h3><p>A Mac companion I’m building to organize preset libraries for the Rocktron Prophesy II.</p>
+        </article>
+        <article class="bench-card">
+          <div class="rack pedal" aria-hidden="true"><span class="pedal-light"></span><span class="rack-knob"></span><span class="rack-knob"></span><span class="pedal-switch"></span></div>
+          <p class="app-kind">Guitar electronics</p><h3>TFX-3</h3><p>A guitar processor project inspired by the Rockman X100, with adjustable effects and a chorus I can dial in myself.</p>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="section wrap about" aria-labelledby="about-heading">
+      <div><p class="eyebrow">About</p><h2 id="about-heading">Jay Oliver</h2></div>
+      <div><p>I’m a Rhode Island guitarist, coder, and hands-on tinkerer. I studied Computer Information Systems at New England Tech and spent time programming healthcare systems in MUMPS. These days I bounce between Mac apps, guitar electronics, and designing parts to print on my Bambu A1.</p><a class="button secondary" href="https://github.com/401comp">Find me on GitHub</a></div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><span>Jay Oliver <span aria-hidden="true">/</span> 401comp</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

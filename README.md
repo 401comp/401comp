@@ -1,11 +1,7 @@
 # 401comp.com
 
-Source for the 401comp.com website — a single static HTML/CSS page introducing independent computer help and 401comp software projects. Deployed via GitHub Pages; `CNAME` points it at the custom domain.
+Jay Oliver’s personal portfolio for Mac software, guitar gear, and workbench projects. The site runs on GitHub Pages from the root of `main`.
 
-This repository is the website only. The private 401comp field-service app is not included here or published from this repository.
+Open `index.html` in a browser to preview the site. No build step or network requests are needed for the interactive globe. Its routes are simulated and do not use visitor location or traffic data.
 
-To preview locally, just open `index.html` in a browser — no build step.
-
-## License
-
-MIT © 2026 401comp. You are welcome to reuse and adapt the site's HTML, CSS, and design; see [LICENSE](LICENSE).
+Globe land points are derived from [Natural Earth’s public-domain land polygons](https://www.naturalearthdata.com/about/terms-of-use/). The site’s source is available under the [MIT license](LICENSE).
