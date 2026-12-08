@@ -69,6 +69,7 @@ h1 span { color: var(--cyan); background: linear-gradient(100deg,#83eaff 4%,#8ba
 .section { border-top: 1px solid var(--line); padding-block: 48px 55px; scroll-margin-top: 20px; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 23px; }
 .section-head .eyebrow, .about .eyebrow { margin-bottom: 8px; }
+.section-note { margin: 10px 0 0; color: var(--muted); line-height: 1.5; }
 h2 { margin-bottom: 0; font-size: clamp(2.15rem, 4.5vw, 3.55rem); line-height: 1.05; letter-spacing: -.058em; }
 h3 { margin: 0 0 7px; font-size: 1.43rem; letter-spacing: -.035em; }
 .filters { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: #0b111f; }
