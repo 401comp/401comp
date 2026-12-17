@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jay Oliver’s personal site from Rhode Island. Browse Mac software, guitar projects, and experiments from the workbench.">
+  <meta name="radar-endpoint" content="https://401comp-radar.mappac.workers.dev/">
   <meta name="theme-color" content="#080b15">
   <title>Jay Oliver · 401comp</title>
   <link rel="canonical" href="https://401comp.com/">
@@ -40,19 +41,25 @@
       <figure class="network" aria-labelledby="network-title">
         <div class="network-top">
           <span id="network-title" class="network-title"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span> Network globe</span>
-          <span class="demo">Simulated routes</span>
+          <span class="demo">Connecting…</span>
         </div>
         <div class="globe-stage">
           <div class="globe-backdrop" aria-hidden="true"></div>
-          <canvas id="globe" aria-label="Rotatable globe with example connections from Rhode Island. Use the arrow keys to rotate." tabindex="0">An illustration of example connections from Rhode Island.</canvas>
+          <canvas id="globe" aria-label="Rotatable globe showing internet activity. Country markers are approximate and arcs are illustrative. Use the arrow keys to rotate." tabindex="0">An illustration of internet activity with decorative routes.</canvas>
           <span class="corner top-left" aria-hidden="true"></span><span class="corner top-right" aria-hidden="true"></span>
           <span class="corner bottom-left" aria-hidden="true"></span><span class="corner bottom-right" aria-hidden="true"></span>
         </div>
         <figcaption class="network-bottom">
-          <span id="globe-hint">Drag to rotate <span aria-hidden="true">·</span> Rhode Island</span>
+          <span id="globe-hint">Drag to rotate · Routes are illustrative</span>
           <button type="button" class="motion-button" id="motion" hidden>Pause</button>
         </figcaption>
+        <p class="github-activity" id="github-activity">Connecting to activity data…</p>
+        <p class="github-activity" id="radar-attribution" hidden>Data: <a href="https://radar.cloudflare.com/">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
       </figure>
+    </section>
+    <section class="prophesy-feature wrap" aria-labelledby="prophesy-feature-title">
+      <div><p class="eyebrow">GUITAR SOFTWARE · LATEST RELEASE</p><h2 id="prophesy-feature-title">Your Prophesy presets.<br><span>All in one place.</span></h2><p>Prophesy Librarian is my Mac companion for the Rocktron Prophesy II. Back up your sounds, organize your presets, and edit a working copy from your computer.</p><p class="feature-meta">Intel Mac · macOS 15 or later</p><a class="button secondary" href="mailto:contact@401comp.com?subject=Prophesy%20Librarian">Ask Jay about Prophesy</a><p class="feature-disclaimer">An independent project, not affiliated with or endorsed by Rocktron.</p></div>
+      <div class="feature-rack" aria-hidden="true"><div class="rack"><span class="rack-screen">PROPHESY <span>II</span></span><span class="rack-knob"></span><span class="rack-knob"></span><span class="rack-knob"></span></div><p>BACKUP / ORGANIZE / EDIT</p></div>
     </section>
     <section id="software" class="section wrap" aria-labelledby="software-heading">
       <div class="section-head">
@@ -98,10 +105,6 @@
       <div class="section-head"><div><p class="eyebrow">Workbench</p><h2 id="workbench-heading">What I’m tinkering with</h2></div></div>
       <div class="bench-grid">
         <article class="bench-card">
-          <div class="rack" aria-hidden="true"><span class="rack-screen">PRESET<span> 01</span></span><span class="rack-knob"></span><span class="rack-knob"></span><span class="rack-knob"></span></div>
-          <p class="app-kind">Guitar software</p><h3>Prophesy Librarian</h3><p>A Mac companion I’m building to organize preset libraries for the Rocktron Prophesy II.</p>
-        </article>
-        <article class="bench-card">
           <div class="rack pedal" aria-hidden="true"><span class="pedal-light"></span><span class="rack-knob"></span><span class="rack-knob"></span><span class="pedal-switch"></span></div>
           <p class="app-kind">Guitar electronics</p><h3>TFX-3</h3><p>A guitar processor project inspired by the Rockman X100, with adjustable effects and a chorus I can dial in myself.</p>
         </article>
@@ -109,7 +112,7 @@
     </section>
     <section id="about" class="section wrap about" aria-labelledby="about-heading">
       <div><p class="eyebrow">About</p><h2 id="about-heading">Jay Oliver</h2></div>
-      <div><p>I’m a Rhode Island guitarist, coder, and hands-on tinkerer. I studied Computer Information Systems at New England Tech and spent time programming healthcare systems in MUMPS. These days I bounce between Mac apps, guitar electronics, and designing parts to print on my Bambu A1.</p><a class="button secondary" href="https://github.com/401comp">Find me on GitHub</a></div>
+      <div><p>I’m a Rhode Island guitarist, coder, and hands-on tinkerer. I studied Computer Information Systems at New England Tech and spent time programming healthcare systems in MUMPS. These days I bounce between Mac apps, guitar electronics, and designing parts to print on my Bambu A1. Building software is a hobby that keeps me busy and learning.</p><a class="button secondary" href="https://github.com/401comp">Find me on GitHub</a></div>
     </section>
   </main>
   <footer class="wrap site-footer"><span>Jay Oliver <span aria-hidden="true">/</span> 401comp</span><a href="#top">Back to top</a></footer>

@@ -23,7 +23,7 @@ if (context && typeof landCoordinates !== "undefined") {
   initializeGlobe(canvas, context);
 } else {
   canvas.removeAttribute("tabindex");
-  document.querySelector("#globe-hint").textContent = "Rhode Island · Simulated routes";
+  document.querySelector("#globe-hint").textContent = "Routes are illustrative";
 }
 
 function initializeGlobe(canvas, ctx) {
@@ -39,12 +39,77 @@ function initializeGlobe(canvas, ctx) {
     [-33.92, 18.42], [45.50, -73.57]
   ];
   const colors = ["#7dedff", "#bc9bff", "#79aaff"];
-  const routes = destinations.map(([lat, lon], index) => ({
+  let routes = [];
+  let radarPoints = [];
+  // Approximate representative points within countries, not user locations.
+  const countryCenters = {US:[39,-98],IN:[22,79],BR:[-10,-55],GB:[54,-2],DE:[51,10],FR:[47,2],JP:[37,138],CA:[57,-106],AU:[-25,134],MX:[23,-102],ID:[-2,118],IT:[42,12],ES:[40,-4],NL:[52,5],PL:[52,19],TR:[39,35],RU:[61,100],CN:[35,105],KR:[36,128],SG:[1.35,103.82],ZA:[-29,24],AR:[-35,-64],PH:[13,122],VN:[16,108],TH:[15,101]};
+  const radarEndpoint = document.querySelector('meta[name="radar-endpoint"]')?.content.trim();
+  let radarActive = false;
+  let stream;
+  async function updateRadar() {
+    if (!radarEndpoint) return;
+    try {
+      const url = new URL(radarEndpoint);
+      if (url.protocol !== 'https:') throw new Error('HTTPS required');
+      const response = await fetch(url.href, {credentials:'omit'});
+      if (!response.ok) throw new Error('Radar unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data.countries) || !data.countries.length) throw new Error('No countries');
+      const points = data.countries.filter(c => countryCenters[c.code]).map(c => ({point:sphere(...countryCenters[c.code]), name:c.name}));
+      if (!points.length) throw new Error('No supported locations');
+      radarPoints = points; radarActive = true; routes = []; stream?.close();
+      document.querySelector('.network .demo').textContent = 'Cloudflare Radar';
+      const period = data.meta?.dateRange?.[0];
+      const dates = period?.startTime && period?.endTime ? ` · ${new Date(period.startTime).toLocaleString()}–${new Date(period.endTime).toLocaleString()}` : ' · Last 24 hours';
+      activity.textContent = `Top countries by HTTP requests observed by Cloudflare${dates}. Country markers are approximate; arcs are illustrative, not individual connections.`;
+      document.querySelector('#radar-attribution').hidden = false;
+      draw();
+    } catch (_) {
+      if (radarActive) activity.textContent = 'Cloudflare Radar temporarily unavailable; showing last retrieved country markers.';
+    }
+  }
+
+  const makeRoutes = destinations.map(([lat, lon], index) => ({
     color: colors[index % colors.length],
     points: routeTo(home, sphere(lat, lon)),
     offset: index * .19,
     backward: index % 2 === 1
   }));
+  const activity = document.querySelector("#github-activity");
+  // Wikimedia supplies public edit events, not editor locations. Each event
+  // briefly illuminates an arbitrary route; no IP or editor data is displayed.
+  let editsSeen = 0;
+  let lastPulse = 0;
+  let lastUpdate = 0;
+  if (typeof EventSource !== "undefined") {
+    stream = new EventSource("https://stream.wikimedia.org/v2/stream/recentchange");
+    stream.onopen = () => { if (radarActive) return; activity.textContent = "Connected to Wikimedia’s live changes · Routes are illustrative, not locations."; };
+    stream.onmessage = (message) => {
+      if (radarActive) return;
+      try {
+        const event = JSON.parse(message.data);
+        if (event.type !== "edit" && event.type !== "new") return;
+        editsSeen += 1;
+        const now = Date.now();
+        if (now - lastPulse >= 500) {
+          const route = makeRoutes[Math.floor(Math.random() * makeRoutes.length)];
+          routes = routes.filter(item => item.expires > now && item.route !== route);
+          routes.push({route, expires: now + 3500});
+          lastPulse = now;
+          if (!playing) draw();
+        }
+        if (now - lastUpdate >= 3000) {
+          activity.textContent = `Live Wikimedia edits since opening: ${editsSeen} · Routes are illustrative, not locations.`;
+          lastUpdate = now;
+        }
+      } catch (_) { /* Ignore malformed events; keep the stream open. */ }
+    };
+    stream.onerror = () => { if (radarActive) return; routes = []; activity.textContent = "Wikimedia feed disconnected; trying to reconnect. Routes are illustrative."; if (!playing) draw(); };
+    window.addEventListener("pagehide", () => stream.close(), {once:true});
+  } else {
+    activity.textContent = "Live activity is not supported in this browser. Routes are illustrative.";
+  }
+  if (radarEndpoint) { setTimeout(updateRadar, 0); setInterval(updateRadar, 300000); }
   const land = [];
   for (let i = 0; i < landCoordinates.length; i += 2) {
     land.push(sphere(landCoordinates[i], landCoordinates[i + 1]));
@@ -161,7 +226,12 @@ function initializeGlobe(canvas, ctx) {
     }
 
     ctx.lineCap = "round";
-    for (const route of routes) {
+    routes = routes.filter(item => item.expires > Date.now());
+    // Radar identifies countries only; arcs are illustrative links from home.
+    const displayedRoutes = radarActive
+      ? radarPoints.map((marker, index) => ({route: {points: (marker.routePoints ||= routeTo(home, marker.point)), color: colors[index % colors.length], offset: index * .19, backward: index % 2 === 1}}))
+      : routes;
+    for (const {route} of displayedRoutes) {
       const points = route.points.map(project);
       strokePath(points, route.color + "29", 4);
       strokePath(points, route.color + "ad", 1.15);
@@ -176,6 +246,13 @@ function initializeGlobe(canvas, ctx) {
       }
       const end = points[points.length - 1];
       if (end[2] > 0) dot(end, 2.4, route.color);
+    }
+    for (const marker of radarPoints) {
+      const location = project(marker.point);
+      if (location[2] > 0) {
+        dot(location, 10 + 2 * Math.sin(time * 3), '#82e8ff42');
+        dot(location, 3.5, '#a5f2ff');
+      }
     }
     const origin = project(home);
     if (origin[2] > 0) {

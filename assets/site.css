@@ -126,3 +126,8 @@ details p { margin: 9px 0 0; font-size: .94rem; }
   .globe-stage { aspect-ratio: 1.27; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.github-activity{margin:0;padding:0 15px 14px;color:#becbe0;font-size:13px;line-height:1.5}.prophesy-feature{margin-block:30px 48px;padding:38px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;border:1px solid #315674;border-radius:16px;background:radial-gradient(circle at 80% 25%,#193f55,transparent 46%),#101623}.prophesy-feature h2{font-size:clamp(36px,4.5vw,60px);line-height:1.05;margin:10px 0 18px;letter-spacing:-.04em}.prophesy-feature h2 span{color:#9cb9d9}.prophesy-feature p:not(.eyebrow){line-height:1.6;color:#bdcbdc}.prophesy-feature .feature-meta,.prophesy-feature .feature-disclaimer,.feature-rack p{font-size:13px}.feature-rack{padding:26px;border:1px solid #384a5c;border-radius:12px;background:#0b101a;box-shadow:0 20px 40px #0006}.feature-rack .rack{min-height:135px}.feature-rack p{letter-spacing:.12em;text-align:center;color:#91a6bb}@media(max-width:700px){.prophesy-feature{grid-template-columns:1fr;margin-inline:16px;padding:25px;gap:22px}}
+
+.feature-rack .rack{margin-inline:auto;justify-content:center}
+.bench-grid:has(> :only-child){grid-template-columns:minmax(0,1fr)}
