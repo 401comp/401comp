@@ -1,0 +1,6 @@
+# Public release and download verification
+
+- Never publish an internal/test candidate or a filename containing `test`, `feedback-test`, `debug`, `dev`, `candidate`, or similar staging markers as a production release. Require explicit approval of the exact artifact, version, and public filename before changing the live site.
+- Check the actual ZIP filename, archive contents and app version, download href and filename, detached signature filename, and SHA256SUMS entry against the approved distribution artifact. Renaming an unapproved test build is not release approval. Verify the signature against the exact ZIP with the published public key and compare its SHA-256 with the approved artifact.
+- Update the archive, signature, checksums, and all download links together in one commit. Remove obsolete public test links and test payloads only as authorized; preserve the rollback in version history. Do not publish if any check fails.
+- After deployment, fetch the real public download and signature via the live URL, verify the served filename, HTTP status, SHA-256 and detached signature, and check that no public link points to a test package. Report the exact version and filename and the results, not just a successful upload or website rendering.
